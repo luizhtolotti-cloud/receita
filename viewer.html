@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Receita Digital - Dr. Carlos Alba</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f0f4f8;padding:12px;min-height:100vh}
+.card{background:white;border-radius:12px;padding:16px;max-width:480px;margin:0 auto;box-shadow:0 2px 16px rgba(0,0,0,.12)}
+.valid{background:#e8f5e9;border:1px solid #81c784;border-radius:8px;padding:8px 12px;font-size:12px;color:#2e7d32;text-align:center;margin-bottom:14px;font-weight:700}
+.hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:2px solid #1a3a6b}
+.doc-nome{font-size:15px;font-weight:800;color:#1a3a6b}
+.doc-sub{font-size:10px;color:#666;margin-top:2px}
+.badge{display:inline-block;background:#1a3a6b;color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:5px;margin:8px 0 6px}
+.row{font-size:13px;margin-bottom:4px;display:flex;gap:6px}
+.lbl{font-weight:700;color:#444;flex-shrink:0}
+.sec{font-weight:700;font-size:11px;text-transform:uppercase;color:#1a3a6b;border-bottom:1px solid #dde4f0;padding-bottom:3px;margin:12px 0 6px;letter-spacing:.5px}
+.box{background:#fafafa;border:1px solid #e0e0e0;border-radius:6px;padding:10px;font-size:13px;line-height:1.6;margin-bottom:8px}
+.med{padding:6px 0;border-bottom:1px solid #f0f0f0}
+.med:last-child{border:none}
+.med-nome{font-weight:700;font-size:13px}
+.med-pos{font-size:12px;color:#555;margin-top:2px}
+.sig{margin-top:28px;text-align:center}
+.sig-line{display:inline-block;border-top:1.5px solid #333;padding-top:6px;width:220px;font-size:12px;text-align:center;color:#333}
+.ft{margin-top:14px;background:#eef2fa;border-radius:8px;padding:8px 10px;font-size:10px;color:#666;text-align:center;line-height:1.6}
+.err{color:#c62828;padding:20px;text-align:center;font-size:14px}
+.loading{text-align:center;padding:40px;color:#666;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="loading">Carregando receita...</div>
+</div>
+<script>
+(function() {
+  var hash = window.location.hash;
+  var card = document.getElementById('card');
+
+  if (!hash || hash.indexOf('#d=') !== 0) {
+    card.innerHTML = '<div class="err">QR Code inválido ou expirado.</div>';
+    return;
+  }
+
+  try {
+    var b64 = hash.slice(3);
+    var d = JSON.parse(decodeURIComponent(escape(atob(b64))));
+
+    var logoSVG = '<svg width="40" height="40" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">'
+      +'<path d="M100,18C60,18 42,46 42,84C42,120 53,142 67,155C74,162 81,166 87,169L90,186C90,191 95,194 100,194C105,194 110,191 110,186L113,169C119,166 126,162 133,155C147,142 158,120 158,84C158,46 140,18 100,18Z" stroke="#1a3a6b" stroke-width="8" fill="none"/>'
+      +'<path d="M63,72C63,40 79,15 100,15C121,15 137,40 137,72" stroke="#1a3a6b" stroke-width="8" stroke-linecap="round" fill="none"/>'
+      +'<circle cx="28" cy="94" r="15" stroke="#1a3a6b" stroke-width="6" fill="none"/>'
+      +'<path d="M23,87C17,93 17,101 23,105C29,109 36,104 36,97C36,91 32,87 28,87C25,87 23,90 23,93C23,96 25,98 28,98" stroke="#1a3a6b" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
+      +'<circle cx="172" cy="94" r="15" stroke="#1a3a6b" stroke-width="6" fill="none"/>'
+      +'<path d="M177,87C183,93 183,101 177,105C171,109 164,104 164,97C164,91 168,87 172,87C175,87 177,90 177,93C177,96 175,98 172,98" stroke="#1a3a6b" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
+      +'<line x1="100" y1="102" x2="100" y2="120" stroke="#1a3a6b" stroke-width="5" stroke-linecap="round"/>'
+      +'<path d="M100,120C95,120 91,123 91,127" stroke="#1a3a6b" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
+      +'<path d="M100,120C105,120 109,123 109,127" stroke="#1a3a6b" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
+      +'<circle cx="91" cy="127" r="4.5" fill="#1a3a6b"/>'
+      +'<circle cx="109" cy="127" r="4.5" fill="#1a3a6b"/>'
+      +'<path d="M91,144Q100,151 109,144" stroke="#1a3a6b" stroke-width="3.5" stroke-linecap="round" fill="none"/>'
+      +'<circle cx="100" cy="202" r="11" stroke="#1a3a6b" stroke-width="4.5" fill="none"/>'
+      +'<circle cx="100" cy="202" r="4" stroke="#1a3a6b" stroke-width="3.5" fill="none"/>'
+      +'<circle cx="100" cy="202" r="1.5" fill="#1a3a6b"/>'
+      +'</svg>';
+
+    var h = '';
+    h += '<div class="valid">&#10003;&nbsp; Documento digital verificado</div>';
+    h += '<div class="hdr">' + logoSVG
+      + '<div><div class="doc-nome">Dr. Carlos Alba</div>'
+      + '<div class="doc-sub">OTORRINOLARINGOLOGIA &middot; CRM 8956 / RQE 4345</div>'
+      + '<div class="doc-sub">Av. Paran&aacute;, 513 &ndash; Foz do Igua&ccedil;u/PR</div>'
+      + '</div></div>';
+
+    h += '<div class="badge">' + d.tip + '</div>';
+    h += '<div class="row"><span class="lbl">Paciente:</span><span>' + d.pac + '</span></div>';
+    h += '<div class="row"><span class="lbl">CPF:</span><span>' + d.cpf + '</span></div>';
+    if (d.nas) h += '<div class="row"><span class="lbl">Nasc.:</span><span>' + d.nas + '</span></div>';
+    if (d.con) h += '<div class="row"><span class="lbl">Conv&ecirc;nio:</span><span>' + d.con + '</span></div>';
+    h += '<div class="row"><span class="lbl">Data:</span><span>' + d.dat + '</span></div>';
+
+    if (d.tip === 'SOLICITA\u00c7\u00c3O DE EXAMES') {
+      h += '<div class="sec">Exames Solicitados</div>';
+      h += '<div class="box">' + (d.exa || '').split('\n').join('<br>') + '</div>';
+      h += '<div class="sec">Justificativa Cl&iacute;nica</div>';
+      h += '<div class="box">' + (d.jus || '') + '</div>';
+      if (d.obs) { h += '<div class="sec">Observa&ccedil;&otilde;es</div><div class="box">' + d.obs + '</div>'; }
+
+    } else if (d.tip === 'RECEIT\u00c1RIO M\u00c9DICO') {
+      h += '<div class="sec">Prescri&ccedil;&atilde;o M&eacute;dica</div>';
+      if (d.mds && d.mds.length) {
+        d.mds.forEach(function(m, i) {
+          h += '<div class="med"><div class="med-nome">' + (i+1) + '. ' + m.nome + '</div>';
+          if (m.pos) h += '<div class="med-pos">' + m.pos + (m.dur ? ' &mdash; ' + m.dur : '') + '</div>';
+          h += '</div>';
+        });
+      }
+      if (d.obs) { h += '<div class="sec">Orienta&ccedil;&otilde;es</div><div class="box">' + d.obs + '</div>'; }
+
+    } else {
+      h += '<div class="sec">Declara&ccedil;&atilde;o</div>';
+      h += '<div class="box">Atesto que o(a) paciente <strong>' + d.pac + '</strong>, CPF ' + d.cpf
+        + ', necessita de afastamento por <strong>' + d.dia + ' dia(s)</strong>, a contar de ' + d.dta + '.';
+      if (d.cid) h += '<br><br>CID: ' + d.cid;
+      if (d.obs) h += '<br><br>' + d.obs;
+      h += '</div>';
+    }
+
+    h += '<div class="sig"><div class="sig-line">Dr. Carlos Alba<br>CRM 8956 / RQE 4345</div></div>';
+    h += '<div class="ft"><strong>Dr. Carlos Alba</strong> &middot; CRM 8956 / RQE 4345<br>'
+      + 'Av. Paran&aacute;, 513 &ndash; Foz do Igua&ccedil;u/PR &middot; (45) 9847-2530<br>'
+      + 'Emitido em: ' + d.dat + '</div>';
+
+    card.innerHTML = h;
+
+  } catch(e) {
+    card.innerHTML = '<div class="err">Erro ao carregar receita.<br><small>' + e.message + '</small></div>';
+  }
+})();
+</script>
+</body>
+</html>
